@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Directorio de recursos — Violencia digital y violencia laboral</title>
+<style>
+  :root{
+    --purple:#3B2E8A;
+    --purple-light:#EDEBF7;
+    --green:#2E9E4A;
+    --pink:#E0257E;
+    --blue:#2E7FE0;
+    --orange:#F2A93B;
+    --text:#26243B;
+    --muted:#5c5878;
+    --bg:#FAFAFC;
+    --card:#FFFFFF;
+    --border:#E3E1F0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px;}
+  header{margin-bottom:28px;}
+  header .logo{display:block;height:100px;margin:0 0 18px;}
+  header h1{font-size:1.7rem;margin:0 0 6px;color:var(--purple);}
+  header p.sub{margin:0 0 4px;color:var(--muted);font-size:0.98rem;}
+  header p.meta{margin:0;color:var(--muted);font-size:0.82rem;}
+
+  .emergency{
+    background:#FFF4F7;
+    border:1px solid #F6C9DA;
+    border-left:5px solid var(--pink);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:28px;
+  }
+  .emergency h2{margin:0 0 10px;font-size:1.02rem;color:#9c1856;}
+  .emergency ul{margin:0;padding-left:20px;}
+  .emergency li{margin-bottom:6px;font-size:0.94rem;}
+
+  .selector{
+    background:linear-gradient(160deg, var(--purple-light) 0%, #fff 55%);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:30px 26px;
+    margin-bottom:28px;
+  }
+  .selector h2{font-size:1.55rem;margin:0 0 8px;color:var(--purple);}
+  .selector p.hint{color:var(--muted);margin:0 0 22px;font-size:1rem;}
+
+  .axis-tabs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;
+    margin-bottom:24px;
+  }
+  .axis-tab{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:left;
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:18px 20px;
+    cursor:pointer;
+    font-size:1.02rem;
+    font-weight:700;
+    color:var(--muted);
+    transition:border-color .15s, box-shadow .15s, transform .15s, background .15s, color .15s;
+  }
+  .axis-tab .icon{font-size:1.8rem;line-height:1;}
+  .axis-tab:hover{border-color:var(--purple);transform:translateY(-2px);box-shadow:0 6px 16px rgba(59,46,138,.10);}
+  .axis-tab.active{
+    background:var(--purple);
+    border-color:var(--purple);
+    color:#fff;
+  }
+
+  .need-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .need-btn{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    text-align:left;
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:20px 18px;
+    cursor:pointer;
+    font-size:0.98rem;
+    font-weight:600;
+    line-height:1.35;
+    color:var(--text);
+    transition:border-color .15s, box-shadow .15s, transform .15s, background .15s;
+  }
+  .need-btn .icon{font-size:1.7rem;line-height:1;flex-shrink:0;}
+  .need-btn:hover{border-color:var(--purple);box-shadow:0 8px 20px rgba(59,46,138,.12);transform:translateY(-2px);}
+  .need-btn.active{
+    background:var(--purple);
+    border-color:var(--purple);
+    color:#fff;
+  }
+
+  .results{margin-top:24px;display:none;}
+  .results.visible{display:block;}
+  .results h3{font-size:1rem;color:var(--purple);margin:0 0 4px;}
+  .results p.why{color:var(--muted);font-size:0.88rem;margin:0 0 14px;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:14px;
+  }
+  .card h4{margin:0 0 2px;font-size:1.02rem;color:var(--text);}
+  .card .org{color:var(--purple);font-size:0.82rem;font-weight:600;margin-bottom:10px;}
+  .card p{margin:0 0 8px;font-size:0.9rem;}
+  .card p.label{font-weight:600;color:var(--muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:.02em;margin:10px 0 2px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .tag{
+    font-size:0.74rem;
+    background:var(--purple-light);
+    color:var(--purple);
+    padding:3px 9px;
+    border-radius:999px;
+  }
+  .card a.btn{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--purple);
+    color:#fff;
+    text-decoration:none;
+    padding:9px 16px;
+    border-radius:8px;
+    font-size:0.86rem;
+    font-weight:600;
+  }
+  .card a.btn:hover{background:#2d2270;}
+
+  .country-picker{
+    background:var(--purple-light);
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:14px;
+  }
+  .country-picker p.label{font-weight:600;color:var(--purple);font-size:0.78rem;text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px;}
+  .country-picker select{
+    width:100%;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:0.92rem;
+    color:var(--text);
+    cursor:pointer;
+  }
+  .country-resource{margin-top:14px;}
+  .country-resource-name{margin:0 0 2px;font-size:0.9rem;font-weight:600;color:var(--text);}
+  .country-resource-text{margin:0;font-size:0.88rem;color:var(--muted);}
+  .country-note{margin:14px 0 0;font-size:0.82rem;color:var(--muted);}
+  .country-note a{color:var(--purple);}
+
+  footer{margin-top:44px;font-size:0.82rem;color:var(--muted);}
+  footer .notice{
+    background:var(--purple-light);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  footer .notice strong{color:var(--purple);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="img/logo_mujeres.png" alt="Mujeres Creando Videojuegos">
+    <h1>Directorio de recursos</h1>
+    <p class="sub">Violencia digital y violencia de género en el ámbito laboral</p>
+    <p class="meta">Fecha de revisión de enlaces: 21 de julio de 2026 · Este directorio es informativo y no sustituye atención psicológica, asesoría legal ni servicios de emergencia.</p>
+  </header>
+
+  <div class="emergency">
+    <h2>Si estás viviendo una situación de violencia digital ahora mismo</h2>
+    <ul>
+      <li>Priorizá tu seguridad física y emocional. Si hay peligro inmediato, contactá los servicios de emergencia correspondientes.</li>
+      <li>Conservá evidencia relevante (mensajes, enlaces, fechas, capturas de pantalla) sin exponerte a un riesgo mayor.</li>
+      <li>Revisá la seguridad de tus cuentas y dispositivos: cambiá contraseñas, activá la verificación en dos pasos y cerrá sesiones desconocidas.</li>
+      <li>Usá las funciones de bloqueo, restricción y denuncia de la plataforma, cuando hacerlo sea seguro.</li>
+      <li>Buscá apoyo de una persona de confianza y, si hace falta, acompañamiento psicológico, técnico o legal especializado.</li>
+    </ul>
+  </div>
+
+  <div class="selector">
+    <h2>¿Qué estás buscando?</h2>
+    <p class="hint">Elegí primero desde dónde llegás, y después la opción que más se acerque a tu situación.</p>
+    <div class="axis-tabs" id="axisTabs"></div>
+    <div class="need-grid" id="needGrid"></div>
+    <div class="results" id="results"></div>
+  </div>
+
+  <footer>
+    <div class="notice">
+      <strong>Aviso importante.</strong> Este directorio es informativo. No sustituye atención psicológica, asesoría legal ni servicios de emergencia. Las leyes, instituciones y rutas de denuncia cambian según el país. Los materiales de México, España o Argentina deben adaptarse antes de aplicarse en otro contexto.
+    </div>
+    <div class="notice">
+      <strong>Precaución sobre la aplicación legal.</strong> Las rutas de denuncia, las obligaciones patronales y las autoridades competentes varían por país. Para un caso concreto, conviene consultar a una organización local, un sindicato, la inspección de trabajo o una persona profesional del derecho.
+    </div>
+    <p>Adaptado del documento «Directorio de recursos — Violencia digital y violencia de género en el ámbito laboral», julio de 2026.</p>
+  </footer>
+
+</div>
+
+<script>
+const RESOURCES = {
+  luchadoras: {
+    title: "Internet Feminista | Violencia Digital",
+    org: "Luchadoras",
+    offers: "Explica qué es la violencia digital contra las mujeres, presenta una tipología de 13 formas de agresión y muestra cómo varias conductas pueden aparecer juntas en un mismo caso.",
+    usefulFor: "Reconocer y nombrar agresiones como acceso no autorizado, suplantación, acecho, acoso, amenazas, extorsión, difusión de información íntima y afectaciones a canales de expresión.",
+    audience: "Público general, personas afectadas, redes de apoyo, docentes, organizaciones sociales y quienes desarrollan marcos conceptuales.",
+    scope: "México y América Latina. Enfoque feminista, vincula la violencia en línea con otras formas de violencia de género.",
+    access: "Página web visual y explicativa",
+    url: "https://luchadoras.mx/violencia-digital/",
+    category: "digital"
+  },
+  stop: {
+    title: "Asociación STOP Violencia de Género Digital",
+    org: "STOP Violencia de Género Digital",
+    offers: "Reúne orientación, guías descargables, publicaciones y canales de contacto. Incluye contenidos sobre sextorsión, ciberbullying, suplantación de identidad, privacidad, software espía y geolocalización.",
+    usefulFor: "Consultar medidas preventivas, localizar materiales para niñas, niños y adolescentes, conocer opciones de apoyo y acceder a información especializada sobre delitos informáticos.",
+    audience: "Personas afectadas, familias, docentes, profesionales de apoyo y organizaciones que buscan materiales de sensibilización.",
+    scope: "España. Los teléfonos, servicios y procedimientos responden principalmente al contexto español.",
+    access: "Portal de recursos, orientación y contacto",
+    url: "https://stopviolenciadegenerodigital.com/",
+    category: "digital"
+  },
+  protegela: {
+    title: "Violencia Digital: cómo detectarla, actuar y acompañar",
+    org: "Protege.LA / SocialTIC",
+    offers: "Artículo amplio sobre definición, manifestaciones, evolución de las agresiones digitales, impactos emocionales, grupos más expuestos y recursos complementarios de autocuidado y seguridad digital.",
+    usefulFor: "Comprender fenómenos como doxxing, campañas de odio, bots, deepfakes, control digital y difusión no consentida; también orienta a quienes acompañan a otra persona.",
+    audience: "Público general, activistas, personas cuidadoras, redes de apoyo y quienes trabajan en alfabetización o seguridad digital.",
+    scope: "México y América Latina. Combina perspectiva de derechos, género, seguridad digital y cuidado colectivo.",
+    access: "Artículo web con enlaces complementarios",
+    url: "https://protege.la/blog-contenido/violencia-digital-como-detectarla-actuar-y-acompanar/",
+    category: "digital"
+  },
+  r3d: {
+    title: "Guía de Defensa contra la Violencia Digital",
+    org: "R3D e Impunidad Cero",
+    offers: "Herramienta interactiva que permite identificar el tipo de violencia vivida y consultar acciones asociadas: acceso no autorizado, acecho, doxxing, abuso sexual, acoso, amenazas, extorsión y suplantación, entre otras.",
+    usefulFor: "Pasar de la identificación del problema a una ruta práctica de respuesta, especialmente cuando no se sabe cómo clasificar lo ocurrido.",
+    audience: "Personas afectadas, acompañantes y público general que necesita orientación concreta y navegable.",
+    scope: "México. Desarrollada por organizaciones dedicadas a los derechos digitales y al acceso a la justicia.",
+    access: "Guía web interactiva",
+    url: "https://violencia.r3d.mx/",
+    category: "digital"
+  },
+  unicef: {
+    title: "Ciberacoso: qué es y cómo detenerlo",
+    org: "UNICEF",
+    offers: "Responde preguntas frecuentes sobre ciberacoso: ejemplos, consecuencias, salud mental, denuncia, apoyo a amistades, privacidad y responsabilidades de plataformas digitales.",
+    usefulFor: "Orientar a adolescentes y personas adultas de confianza. Recomienda buscar apoyo, bloquear y denunciar cuando sea seguro, reunir pruebas y recurrir a servicios de emergencia ante peligro inmediato.",
+    audience: "Adolescentes, familias, docentes, cuidadores y cualquier persona que acompañe a jóvenes en entornos digitales.",
+    scope: "Recurso internacional, con aportes de UNICEF y de plataformas de redes sociales, mensajería y videojuegos.",
+    access: "Artículo de preguntas y respuestas",
+    url: "https://www.unicef.org/es/end-violence/ciberacoso-que-es-y-como-detenerlo",
+    category: "digital"
+  },
+  onumujeres: {
+    title: "Guía básica: qué hacer ante la violencia digital",
+    org: "ONU Mujeres México",
+    offers: "Publicación reciente que describe formas comunes de violencia digital y presenta orientaciones prácticas para responder ante diferentes situaciones.",
+    usefulFor: "Contar con una introducción institucional y una ruta inicial de actuación que puede complementar materiales técnicos, legales o de acompañamiento.",
+    audience: "Público general, mujeres, redes de apoyo, organizaciones y personas que facilitan actividades de sensibilización.",
+    scope: "México, 2026. Las referencias institucionales y legales deben verificarse antes de trasladarlas a otro país.",
+    access: "Publicación y guía digital",
+    url: "https://mexico.unwomen.org/es/digital-library/publications/2026/01/guia-basica-que-hacer-ante-la-violencia-digital-0",
+    category: "digital"
+  },
+  dalia: {
+    title: "Violencia laboral contra las mujeres: una guía sobre qué hacer si la vives",
+    org: "Dalia Empower",
+    offers: "Explica las acciones que una mujer puede emprender y qué esperar de distintas instancias: mecanismos internos de la empresa, autoridades laborales y vías penales o civiles, además de opciones de apoyo psicológico.",
+    usefulFor: "Comprender rutas de actuación cuando la empresa tiene protocolos, cuando la respuesta interna es insuficiente o cuando hace falta acudir a autoridades externas.",
+    audience: "Trabajadoras, redes de apoyo, áreas de recursos humanos y personas que orientan casos de violencia laboral.",
+    scope: "México. Se basa en legislación, autoridades y procedimientos mexicanos; no debe usarse como asesoría jurídica para otros países.",
+    access: "Artículo periodístico y práctico",
+    url: "https://daliaempower.com/en/blog/violencia-laboral-contra-las-mujeres-una-guia-sobre-que-hacer-si-la-vives-1",
+    category: "laboral"
+  },
+  oit: {
+    title: "Guía para la prevención y el abordaje de la violencia y el acoso en el mundo del trabajo para empleadoras y empleadores",
+    org: "OIT / Iniciativa Spotlight",
+    offers: "Guía orientada a empleadores para prevenir y abordar la violencia y el acoso en el mundo del trabajo, con enfoque institucional y organizacional.",
+    usefulFor: "Diseñar políticas internas, protocolos de prevención y atención, capacitaciones, diagnósticos organizacionales o marcos para investigaciones sobre entornos laborales seguros.",
+    audience: "Empresas, recursos humanos, organizaciones empleadoras, consultores, estudiantes e investigadores.",
+    scope: "Publicación de la OIT vinculada con la Iniciativa Spotlight y la Oficina de País para Argentina. Puede complementarse con el Convenio 190 y la Recomendación 206 de la OIT.",
+    access: "Guía en PDF",
+    url: "https://www.ilo.org/es/media/361421/download",
+    category: "estudios"
+  },
+  albacete: {
+    title: "Guía para prevenir y combatir la violencia de género desde el ámbito laboral",
+    org: "Observatorio Provincial de Igualdad en las Relaciones Laborales de Albacete",
+    offers: "Documento de 16 páginas con definición de violencia de género, normativa aplicable, tipos de violencia, señales de detección, respuesta de las empresas y un directorio local de recursos.",
+    usefulFor: "Preparar actividades de formación, comparar modelos de respuesta empresarial y estudiar cómo el entorno laboral puede detectar y apoyar a trabajadoras que viven violencia de género.",
+    audience: "Empresas, sindicatos, personal de recursos humanos, estudiantes, docentes e investigadores.",
+    scope: "España, con énfasis en Castilla-La Mancha y Albacete. La normativa y el directorio de atención son locales.",
+    access: "Guía en PDF",
+    url: "https://www.opialbacete.es/wp-content/uploads/2024/01/GUIA-OPI-GUI%CC%81A-PARA-PREVENIR-Y-COMBATIR-LA-VIOLENCIA-DE-GE%CC%81NERO-DESDE-EL-A%CC%81MBITO-LABORAL.pdf",
+    category: "estudios"
+  }
+};
+
+const COUNTRY_SUPPORT = {
+  guatemala: {
+    label: "Guatemala",
+    resources: [
+      { name: "Dirección de la Mujer (Municipalidad de Guatemala)", text: "Ofrece atención psicológica, asesoría legal y acompañamiento a mujeres, de forma gratuita. Llamar al 2291-7500 o escribir a direcciondelamujer@muniguate.com." },
+      { name: "CIPA (UVG)", text: "Centro Integral de Psicología Aplicada, centro de práctica universitaria de la UVG, ofrece terapia presencial y virtual a bajo costo. Llamar al 2507-1524 para agregarse a su lista de espera." },
+      { name: "Hospital Roosevelt, Departamento de Salud Mental", text: "Atención psiquiátrica y psicológica pública; consulta externa de lunes a viernes y emergencias las 24 horas. Llamar al 2321-7400." }
+    ]
+  },
+  belice: {
+    label: "Belice",
+    resources: [
+      { name: "Belize National Mental Health Program", text: "Programa del Ministerio de Salud y Bienestar con clínicas en cada distrito, visitas domiciliarias y clínicas móviles, que ofrece terapia individual, familiar y comunitaria. Contactar al centro de salud más cercano o al Ministerio de Salud (health.gov.bz)." }
+    ]
+  },
+  el_salvador: {
+    label: "El Salvador",
+    resources: [
+      { name: "Línea 126 (ISDEMU)", text: "Línea gratuita las 24 horas para mujeres, con apoyo psicológico, asesoría legal y acompañamiento social de psicólogas, abogadas y trabajadoras sociales. Llamar al 126, escribir por WhatsApp al +503 7854-9521 o ingresar a 126teorienta.gob.sv." },
+      { name: "Línea #TeEscucho (ISSS)", text: "Consulta psicológica y psiquiátrica gratuita por teléfono, disponible las 24 horas para toda la población, incluso quienes no cotizan al ISSS. Llamar al 7071-1302." }
+    ]
+  },
+  honduras: {
+    label: "Honduras",
+    resources: [
+      { name: "Línea 114 \"Mujer, Vivir sin Miedo\"", text: "Canal nacional gratuito y confidencial, disponible las 24 horas, para denunciar violencia contra la mujer y recibir orientación, apoyo psicológico y acompañamiento legal. Llamar al 114." },
+      { name: "Teléfono de la Esperanza", text: "Servicio gratuito de escucha y orientación emocional brindado por voluntarios capacitados, para crisis, ansiedad, duelo, violencia o soledad. Llamar al 150." },
+      { name: "Clínica Psicológica San José (UNICAH)", text: "Clínica universitaria gratuita que ofrece evaluación, primeros auxilios psicológicos y terapia individual para todas las edades. Llamar al 9495-6972." }
+    ]
+  },
+  nicaragua: {
+    label: "Nicaragua",
+    resources: [
+      { name: "Espacio de Atención Psicológica Arlen Siu (UNAN-Managua, Carazo)", text: "Clínica universitaria gratuita atendida por estudiantes de Psicología, abierta a la comunidad, para ansiedad, depresión, estrés y conflictos familiares." },
+      { name: "Clínica Psicológica Esperanza Monge Collado (UNAN-Managua)", text: "Centro de práctica universitaria en Bolonia, Managua, con atención clínica y orientación a bajo costo. Llamar al +505 2266-9795." }
+    ]
+  },
+  costa_rica: {
+    label: "Costa Rica",
+    resources: [
+      { name: "Aquí Estoy", text: "Línea gratuita de primera ayuda psicológica del Colegio de Profesionales en Psicología, para crisis de ansiedad, depresión, violencia o riesgo suicida. Atiende de lunes a viernes de 2:00 p.m. a 10:00 p.m. y sábados de 9:00 a.m. a 4:00 p.m. Llamar al 800-AQESTOY (800-273-7869)." },
+      { name: "Centro de Atención Psicológica (UCR)", text: "Clínica universitaria dirigida a personas con recursos económicos limitados, con terapia individual, de pareja y familiar, presencial y virtual. Llamar al 2511-5776 / 2511-5982 o escribir a cap.ep@ucr.ac.cr." }
+    ]
+  },
+  panama: {
+    label: "Panamá",
+    resources: [
+      { name: "Línea 147 (MIDES)", text: "Atención psicológica y emocional gratuita, confidencial y disponible las 24 horas, con orientación en primeros auxilios psicológicos y referencia a centros especializados. Llamar al 147 o escribir por WhatsApp al 6694-2747." },
+      { name: "Clínica Psicológica de la Universidad de Panamá", text: "Atiende niños, adolescentes y adultos por depresión, ansiedad, estrés y otros problemas, de lunes a viernes de 8:00 a.m. a 4:00 p.m., con tarifas bajas según el perfil del usuario. Llamar al 523-7471 o escribir a clinica.psicologica@up.ac.pa." }
+    ]
+  }
+};
+
+const NEEDS = [
+  {
+    id: "reconocer",
+    icon: "🔍",
+    label: "Aprender sobre la violencia digital",
+    why: "Estos recursos ayudan a nombrar y clasificar lo que está pasando, como primer paso antes de actuar.",
+    items: ["luchadoras", "r3d", "protegela"]
+  },
+  {
+    id: "evidencia",
+    icon: "🛡️",
+    label: "Tomar acciones iniciales y preservar evidencia",
+    why: "Orientación práctica sobre qué hacer ya: reunir pruebas, denunciar y proteger cuentas.",
+    items: ["unicef", "r3d", "onumujeres"]
+  },
+  {
+    id: "acompanar",
+    icon: "🤝",
+    label: "Saber cómo apoyar a alguien cercano, sin reemplazar ayuda profesional",
+    why: "Guías sobre cómo escuchar, qué evitar y a qué recursos derivar a una persona cercana. No son un sustituto de acompañamiento psicológico, técnico o legal especializado — para eso, ver la orientación especializada.",
+    items: ["protegela", "unicef"]
+  },
+  {
+    id: "especializada",
+    icon: "📞",
+    label: "Buscar orientación especializada o materiales preventivos",
+    why: "Portal con guías descargables y canales de contacto especializados en delitos informáticos. También podés elegir tu país para ver líneas y centros de atención psicológica y legal locales.",
+    items: ["stop"],
+    countrySelector: true
+  },
+  {
+    id: "laboral_mexico",
+    icon: "⚖️",
+    label: "Entender qué rutas laborales y legales existen si vivo violencia en el trabajo",
+    why: "Explica qué esperar de la empresa, las autoridades laborales y las vías legales. El recurso disponible usa a México como referencia concreta, pero sirve como mapa general de las opciones a considerar; los procedimientos exactos varían por país.",
+    items: ["dalia"]
+  },
+  {
+    id: "politicas",
+    icon: "📋",
+    label: "Diseñar políticas, protocolos o capacitaciones laborales",
+    why: "Pensados para RR. HH. y organizaciones que quieren prevenir y responder institucionalmente.",
+    items: ["oit", "albacete"]
+  },
+  {
+    id: "investigacion",
+    icon: "📊",
+    label: "Hacer un estudio o marco conceptual sobre el tema",
+    why: "Los materiales con enfoque más conceptual, normativo o de investigación del directorio.",
+    items: ["luchadoras", "oit", "onumujeres", "albacete"]
+  }
+];
+
+const AXES = [
+  {
+    id: "personal",
+    icon: "🙋‍♀️",
+    label: "Para mí, o para alguien cercano",
+    needIds: ["reconocer", "evidencia", "acompanar", "especializada", "laboral_mexico"]
+  },
+  {
+    id: "organizacional",
+    icon: "🏢",
+    label: "Para mi organización o investigación",
+    needIds: ["politicas", "investigacion"]
+  }
+];
+
+function cardHTML(res, why){
+  return `
+    <div class="card">
+      <h4>${res.title}</h4>
+      <div class="org">${res.org}</div>
+      ${why ? `<p class="label">Por qué aplica</p><p>${why}</p>` : ""}
+      <p class="label">Qué ofrece</p><p>${res.offers}</p>
+      <p class="label">Útil para</p><p>${res.usefulFor}</p>
+      <p class="label">Público recomendado</p><p>${res.audience}</p>
+      <div class="tags">
+        <span class="tag">${res.scope.split(".")[0]}</span>
+        <span class="tag">${res.access}</span>
+      </div>
+      <a class="btn" href="${res.url}" target="_blank" rel="noopener">Abrir recurso ↗</a>
+    </div>`;
+}
+
+function countryResourceHTML(res){
+  return `
+    <div class="country-resource">
+      <p class="country-resource-name">${res.name}</p>
+      <p class="country-resource-text">${res.text}</p>
+    </div>`;
+}
+
+function countrySelectorHTML(){
+  const options = Object.keys(COUNTRY_SUPPORT)
+    .map(key => `<option value="${key}">${COUNTRY_SUPPORT[key].label}</option>`)
+    .join("");
+  return `
+    <div class="country-picker">
+      <p class="label">Apoyo psicológico y legal por país</p>
+      <select id="countrySelect">
+        <option value="">Elegí tu país…</option>
+        ${options}
+      </select>
+      <div id="countryResults"></div>
+      <p class="country-note">También podés consultar <a href="https://findahelpline.com/es-ES" target="_blank" rel="noopener">findahelpline.com</a> para más líneas de ayuda.</p>
+    </div>`;
+}
+
+function setupCountrySelector(){
+  const select = document.getElementById("countrySelect");
+  const countryResultsEl = document.getElementById("countryResults");
+  if (!select) return;
+  select.addEventListener("change", () => {
+    const country = COUNTRY_SUPPORT[select.value];
+    countryResultsEl.innerHTML = country
+      ? country.resources.map(countryResourceHTML).join("")
+      : "";
+  });
+}
+
+const axisTabs = document.getElementById("axisTabs");
+const needGrid = document.getElementById("needGrid");
+const resultsEl = document.getElementById("results");
+
+function renderNeeds(axis){
+  needGrid.innerHTML = "";
+  resultsEl.classList.remove("visible");
+  resultsEl.innerHTML = "";
+  axis.needIds.map(id => NEEDS.find(n => n.id === id)).forEach(need => {
+    const btn = document.createElement("button");
+    btn.className = "need-btn";
+    btn.innerHTML = `<span class="icon">${need.icon}</span><span>${need.label}</span>`;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".need-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      resultsEl.innerHTML = `<h3>Recursos recomendados</h3><p class="why">${need.why}</p>` +
+        need.items.map(id => cardHTML(RESOURCES[id])).join("") +
+        (need.countrySelector ? countrySelectorHTML() : "");
+      resultsEl.classList.add("visible");
+      if (need.countrySelector) setupCountrySelector();
+      resultsEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+    needGrid.appendChild(btn);
+  });
+}
+
+AXES.forEach((axis, i) => {
+  const tab = document.createElement("button");
+  tab.className = "axis-tab" + (i === 0 ? " active" : "");
+  tab.innerHTML = `<span class="icon">${axis.icon}</span><span>${axis.label}</span>`;
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".axis-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    renderNeeds(axis);
+  });
+  axisTabs.appendChild(tab);
+});
+
+renderNeeds(AXES[0]);
+</script>
+
+</body>
+</html>
